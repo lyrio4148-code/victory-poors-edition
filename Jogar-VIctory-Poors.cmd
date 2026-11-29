@@ -41,8 +41,25 @@ if not exist "%AQUI%amd-sdk\FidelityFX\bin\amd_fidelityfx_upscaler_dx12.dll" (
   echo Baixando o FSR de PC da AMD ^(uma vez so, ~90 MB, direto do GitHub da AMD^)...
   powershell -NoProfile -ExecutionPolicy Bypass -File "%AQUI%scripts\get-amd-fsr.ps1"
 )
+if not exist "%AQUI%target\release\D3D12\D3D12Core.dll" (
+  echo.
+  echo  ATENCAO: o Direct3D 12 novo da Microsoft NAO baixou ^(sem internet ou bloqueado^).
+  echo  No Windows 10 o jogo fecha em segundos sem ele. Rode este atalho de novo com internet.
+  echo.
+  pause
+)
+if not exist "%AQUI%amd-sdk\FidelityFX\bin\amd_fidelityfx_upscaler_dx12.dll" (
+  echo.
+  echo  ATENCAO: o FSR de PC da AMD NAO baixou. Sem ele volta o FANTASMA ^(rastros ao girar a camera^).
+  echo  Rode este atalho de novo com internet, ou baixe a mao em:
+  echo  https://raw.githubusercontent.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK/v2.4.0/Kits/FidelityFX/signedbin/amd_fidelityfx_upscaler_dx12.dll
+  echo  e ponha em: "%AQUI%amd-sdk\FidelityFX\bin"
+  echo.
+  pause
+)
 echo.
 echo  VIctory Poor's Edition. F6 liga e desliga o modo SEM SOMBRA. F1 abre o menu da camada.
+echo  Confira na janela preta a linha: FSR upscaling: AMD's upscaler of the PC loaded ^(sem ela, volta o fantasma^).
 echo  Feche navegador, Discord, Steam e o que mais puder antes: a RAM e a placa contam.
 echo.
 powershell -NoProfile -ExecutionPolicy Bypass -Command "& '%AQUI%scripts\play-foxhound.ps1' -Exe '%JOGO%' -SeriesS -Dlss off -Perfil8GB -Max -WarmUsed -WindowKB 256 -WindowTails -WindowShare -FsrUpscale -Port1 -Port2 -More @{ VICTORY_TEXTURE_POOL = '1'; VICTORY_POOL_BLOCK_MB = '4'; VICTORY_POOL_STATS = '1'; VICTORY_PORT_DESCRIPTORS_CHECK = '64'; VICTORY_CARD_ACCOUNTING = '1'; VICTORY_CARD_WINDOWS_ROOM_PERCENT = '88' }"

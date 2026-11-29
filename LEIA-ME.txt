@@ -16,6 +16,10 @@ SE DER PROBLEMA
   https://aka.ms/vs/17/release/vc_redist.x64.exe
 - "O Windows protegeu o computador": Mais informacoes -> Executar assim mesmo.
 - O jogo fecha em segundos no Windows 10: o Direct3D 12 novo nao baixou; rode de novo com internet.
+- Fantasma / rastros ao girar a camera: o FSR de PC da AMD nao baixou (a pasta amd-sdk\FidelityFXin tem de ter
+  amd_fidelityfx_upscaler_dx12.dll). Rode o atalho de novo com internet; ele avisa se faltar.
+- fps: o limite e o PROCESSADOR (a camada traduz cada comando de video). Placa com mais memoria tira as quedas,
+  nao sobe o teto. Na cidade 8-15 fps e o normal num Ryzen 5 5600G.
 
 DICAS
 - Feche navegador, Discord, Steam e o que puder antes: a RAM e a placa contam.
