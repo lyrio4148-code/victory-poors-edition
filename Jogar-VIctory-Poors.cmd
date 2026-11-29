@@ -57,12 +57,17 @@ if not exist "%AQUI%amd-sdk\FidelityFX\bin\amd_fidelityfx_upscaler_dx12.dll" (
   echo.
   pause
 )
+set "PLACA_GB=0"
+for /f "usebackq delims=" %%g in (`powershell -NoProfile -ExecutionPolicy Bypass -File "%AQUI%scripts\memoria-da-placa.ps1"`) do set "PLACA_GB=%%g"
+set "TEXTURAS="
+if %PLACA_GB% GEQ 12 set "TEXTURAS=VICTORY_TEXTURE_MIP_DROP = '0'; VICTORY_TEXTURE_ROOM_PERCENT = '88'; "
+if %PLACA_GB% GEQ 12 (echo  Placa de %PLACA_GB% GB: texturas na resolucao cheia.) else (echo  Placa de %PLACA_GB% GB: texturas no modo economico de 8 GB.)
 echo.
 echo  VIctory Poor's Edition. F6 liga e desliga o modo SEM SOMBRA. F1 abre o menu da camada.
 echo  Confira na janela preta a linha: FSR upscaling: AMD's upscaler of the PC loaded ^(sem ela, volta o fantasma^).
 echo  Feche navegador, Discord, Steam e o que mais puder antes: a RAM e a placa contam.
 echo.
-powershell -NoProfile -ExecutionPolicy Bypass -Command "& '%AQUI%scripts\play-foxhound.ps1' -Exe '%JOGO%' -SeriesS -Dlss off -Perfil8GB -Max -WarmUsed -WindowKB 256 -WindowTails -WindowShare -FsrUpscale -Port1 -Port2 -More @{ VICTORY_TEXTURE_POOL = '1'; VICTORY_POOL_BLOCK_MB = '4'; VICTORY_POOL_STATS = '1'; VICTORY_PORT_DESCRIPTORS_CHECK = '64'; VICTORY_CARD_ACCOUNTING = '1'; VICTORY_CARD_WINDOWS_ROOM_PERCENT = '88' }"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "& '%AQUI%scripts\play-foxhound.ps1' -Exe '%JOGO%' -SeriesS -Dlss off -Perfil8GB -Max -WarmUsed -WindowKB 256 -WindowTails -WindowShare -FsrUpscale -Port1 -Port2 -More @{ %TEXTURAS%VICTORY_TEXTURE_POOL = '1'; VICTORY_POOL_BLOCK_MB = '4'; VICTORY_POOL_STATS = '1'; VICTORY_PORT_DESCRIPTORS_CHECK = '64'; VICTORY_CARD_ACCOUNTING = '1'; VICTORY_CARD_WINDOWS_ROOM_PERCENT = '88' }"
 echo.
 pause
 exit /b 0
