@@ -19,8 +19,16 @@ set "JOGO=%JOGO:"=%"
 if not exist "%JOGO%" goto semjogo
 >"%AQUI%caminho-do-jogo.txt" echo(%JOGO%
 if not exist "%AQUI%target\release\victory.exe" (
-  echo Falta compilar. Abra um terminal nesta pasta e rode:  cargo build --release -p victory
-  echo ^(precisa do Rust, https://rustup.rs, e das ferramentas de C++ do Visual Studio; veja o README^)
+  echo.
+  echo  Esta pasta e o CODIGO-FONTE ^(sem o victory.exe pronto^).
+  echo  Para jogar sem compilar, baixe o ZIP pronto em:
+  echo     https://github.com/lyrio4148-code/victory-poors-edition/releases
+  echo  ^(o arquivo VIctory-Poors-Edition-...-windows.zip, NAO o botao verde Code^)
+  echo.
+  echo  Quem quiser compilar: instale o Rust ^(rustup.rs^) e as ferramentas de C++ do Visual Studio,
+  echo  abra o cmd nesta pasta ^(barra de endereco do Explorador, digite cmd, Enter^) e rode:
+  echo     cargo build --release -p victory
+  echo.
   pause
   exit /b 2
 )

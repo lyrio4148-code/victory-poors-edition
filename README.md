@@ -10,6 +10,9 @@ Feita e testada jogando, partida por partida, num PC com **RX 6600**. O "Robin H
 > **Versão experimental.** Roda o prólogo e o mundo aberto, mas ainda tem problemas (lista abaixo). Não espere um port
 > oficial.
 
+> ### ⬇️ Para jogar: baixe o **ZIP pronto** em [**Releases**](../../releases) (`VIctory-Poors-Edition-...-windows.zip`).
+> O botão verde **Code → Download ZIP** baixa o **código-fonte**, que precisa ser compilado. Veja "Como instalar e jogar".
+
 English summary at the end.
 
 ---
